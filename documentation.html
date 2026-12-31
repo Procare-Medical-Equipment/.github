@@ -158,16 +158,6 @@
 <td><code>Supply Tracker</code></td>
 </tr>
 <tr>
-<td>Team (Microsoft Teams)</td>
-<td><code>ProCare &lt;Purpose&gt;</code></td>
-<td><code>ProCare Facilities</code></td>
-</tr>
-<tr>
-<td>Project channel</td>
-<td><code>Project - &lt;Name&gt;</code></td>
-<td><code>Project - Supply Tracker</code></td>
-</tr>
-<tr>
 <td>Token or key at the provider</td>
 <td><code>&lt;repository&gt;--&lt;environment&gt;--&lt;client&gt;-&lt;access&gt;[-&lt;area&gt;]</code></td>
 <td><code>pc-automation-ops-parcel-tracker--production--n8n-rw-orders</code></td>
@@ -183,7 +173,7 @@
 <td><code>LINT DEBT — DEADLINE 2026-11-30</code></td>
 </tr>
 </tbody></table>
-<p>Everything is lowercase except environment variable names, the plain name in brackets, and names written in plain words: folders, dashboards, Teams and channels.</p>
+<p>Everything is lowercase except environment variable names, the plain name in brackets, and names written in plain words: folders and dashboards.</p>
 <p>No name holds a version number, a project code, a date or a person&#39;s name. Nothing live has <code>copy</code>, <code>temp</code> or a leftover <code>test</code> in its name; the <code>test</code> action and tools that run tests are fine. Release tags, issue numbers, lint deadlines and <code>local-&lt;user&gt;</code> tokens are the exceptions, as shown above.</p>
 
 <h2 id="repositories">Repositories</h2>
@@ -234,7 +224,7 @@
 <td>a template starts with <code>t</code></td>
 </tr>
 </tbody></table>
-<p><span class="badge text-bg-warning">Checked</span> A wrongly named repository still gets created, but every pull request in it fails until it is renamed (Settings → General → Repository name). A repository that never opens a pull request is never checked. The check accepts any word as <code>department</code> and <code>pc-</code> on a template; those two parts are <strong>Convention</strong>.</p>
+<p><span class="badge text-bg-warning">Checked</span> A wrongly named repository still gets created, but every pull request in it fails until it is renamed (Settings → General → Repository name). A repository that never opens a pull request is never checked. The check knows the <code>department</code> list above, and refuses a template that is not <code>t-template-</code>.</p>
 <p>Before renaming a repository that deploys, check its Azure sign-in: it can be tied to the repository&#39;s name and stop working.</p>
 <p><strong>Creating one.</strong> Name it, push <code>main</code>, and that is all:</p>
 <pre><code class="language-bash">gh repo create Procare-Medical-Equipment/pc-app-ops-supply-tracker --private --source . --push
@@ -600,7 +590,7 @@ rules: { &#39;@typescript-eslint/no-explicit-any&#39;: &#39;warn&#39; }
 <td>the code is lowercase; the name is a verb and an object in title case</td>
 </tr>
 </tbody></table>
-<p><span class="badge text-bg-secondary">Convention</span></p>
+<p><span class="badge text-bg-warning">Checked</span> for GitHub Actions workflows. A pull request that adds a workflow, or changes a workflow&#39;s name, fails until the name fits. A name that was already wrong before the pull request only gets a warning on it. <span class="badge text-bg-secondary">Convention</span> for Uptiq and n8n.</p>
 
 <h2 id="outside-github">Outside GitHub</h2>
 <p>These rules cover what we run in Uptiq, n8n, Azure and Microsoft Teams. <code>&lt;name&gt;</code> is the last part of the repository&#39;s name: <code>pc-app-ops-supply-tracker</code> gives <code>supply-tracker</code>. A portal repository keeps the word: <code>pc-app-portal-order-desk</code> gives <code>portal-order-desk</code>.</p>
@@ -660,26 +650,7 @@ rules: { &#39;@typescript-eslint/no-explicit-any&#39;: &#39;warn&#39; }
 <li>Some Azure names are capped: a key vault or storage account name stops at 24 characters. When the name runs over, shorten <code>&lt;name&gt;</code>.</li>
 </ul>
 <h3 class="h5" id="outside-github-rule-4">Rule 4. A Team exists for a lasting purpose, not a project</h3>
-<p>It is named <code>ProCare &lt;Purpose&gt;</code>, and has a second owner as a backup. A project gets a channel in an existing Team, named <code>Project - &lt;Name&gt;</code>.</p>
-<table class="table table-sm">
-<thead>
-<tr>
-<th>Right</th>
-<th>Wrong</th>
-<th>Why it is wrong</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>ProCare Facilities</code></td>
-<td><code>Building Stuff</code></td>
-<td>no <code>ProCare</code>; the purpose is unclear</td>
-</tr>
-<tr>
-<td><code>Project - Supply Tracker</code>, a channel</td>
-<td><code>Supply Tracker Build</code>, a Team</td>
-<td>a project is a channel</td>
-</tr>
-</tbody></table>
+<p>It has a second owner as a backup. A project gets a channel in an existing Team.</p>
 <h3 class="h5" id="outside-github-rule-5">Rule 5. Existing names change when the item is next worked on</h3>
 <p>Check first that nothing finds it by name. Azure resource groups and most Azure resources cannot be renamed, so rule 3 applies to new ones.</p>
 <p><span class="badge text-bg-secondary">Convention</span> For all five, with one exception: the three tags in rule 3 are <span class="badge text-bg-danger">Blocked</span>. Azure refuses a resource group without them.</p>

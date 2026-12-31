@@ -27,13 +27,11 @@ This page is public, so the names in its examples are made up. Never add a real 
 | Azure resource group | `rg-<name>` | `rg-supply-tracker` |
 | Azure resource | `<kind>-<name>[-staging]` | `func-supply-tracker-staging` |
 | Azure dashboard | the app's plain name | `Supply Tracker` |
-| Team (Microsoft Teams) | `ProCare <Purpose>` | `ProCare Facilities` |
-| Project channel | `Project - <Name>` | `Project - Supply Tracker` |
 | Token or key at the provider | `<repo>--<env>--<client>-<access>[-<area>]` | `pc-automation-ops-parcel-tracker--production--n8n-rw-orders` |
 | Env var in the repo | `<SERVICE>_<KIND>` | `AIRTABLE_API_KEY` |
 | Lint-debt block | dated comment block in the lint config | `LINT DEBT — DEADLINE 2026-11-30` |
 
-Everything is lowercase except env var names, the plain name in brackets, and names written in plain words: folders, dashboards, Teams and channels.
+Everything is lowercase except env var names, the plain name in brackets, and names written in plain words: folders and dashboards.
 
 No name holds a version number, a project code, a date or a person's name. Nothing live has `copy`, `temp` or a leftover `test` in its name; the `test` action and tools that run tests are fine. Release tags, issue numbers, lint deadlines and `local-<user>` tokens are the exceptions, as shown above.
 
@@ -56,7 +54,7 @@ No name holds a version number, a project code, a date or a person's name. Nothi
 | `t-template-it-mobile-app` | `template-mobile-app` | no owner prefix or dept |
 | `t-template-sales-order-form` | `pc-template-sales-order-form` | a template starts with `t` |
 
-**Enforced: Checked.** A wrongly named repo still gets created, but every PR in it fails until it is renamed (Settings → General → Repository name). A repo that never opens a PR is never checked. The check accepts any word as `dept` and `pc-` on a template; those two parts are **Convention**.
+**Enforced: Checked.** A wrongly named repo still gets created, but every PR in it fails until it is renamed (Settings → General → Repository name). A repo that never opens a PR is never checked. The check knows the `dept` list above, and refuses a template that is not `t-template-`.
 
 Before renaming a repo that deploys, check its Azure sign-in: it can be tied to the repo's name and stop working.
 
@@ -289,7 +287,7 @@ No repo name, project code or version number in the name. When two actions fit, 
 | `remind-auto-uptiq [Remind Customer Of Appointment]` | `Appointment Reminder (copy)` | no action, trigger or service; `copy` in a live name |
 | `test-manual-github [Run Org Tests]` | `Test-Manual-GitHub [tests]` | the code is lowercase; the name is a verb and an object in title case |
 
-**Enforced: Convention.**
+**Enforced: Checked** for GitHub Actions workflows. A PR that adds a workflow, or changes a workflow's name, fails until the name fits. A name that was already wrong before the PR only gets a warning on it. **Convention** for Uptiq and n8n.
 
 ## Outside GitHub
 
@@ -317,12 +315,7 @@ These rules cover what we run in Uptiq, n8n, Azure and Microsoft Teams. `<name>`
 - Each live app has one dashboard, with the app's plain name.
 - Some Azure names are capped: a key vault or storage account name stops at 24 characters. When the name runs over, shorten `<name>`.
 
-**Rule 4. A Team exists for a lasting purpose, not a project.** It is named `ProCare <Purpose>`, and has a second owner as a backup. A project gets a channel in an existing Team, named `Project - <Name>`.
-
-| Right | Wrong | Why it is wrong |
-|---|---|---|
-| `ProCare Facilities` | `Building Stuff` | no `ProCare`; the purpose is unclear |
-| `Project - Supply Tracker`, a channel | `Supply Tracker Build`, a Team | a project is a channel |
+**Rule 4. A Team exists for a lasting purpose, not a project.** It has a second owner as a backup. A project gets a channel in an existing Team.
 
 **Rule 5. Existing names change when the item is next worked on.** Check first that nothing finds it by name. Azure resource groups and most Azure resources cannot be renamed, so rule 3 applies to new ones.
 
