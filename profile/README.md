@@ -109,7 +109,7 @@ git push origin main:production
 gh pr create --base production --head main --title "promote: round invoice totals"
 ```
 
-**Enforced: Blocked.** `production` needs the green check and a review from the `admin` team. A repo an org owner has marked `Solo-Release` skips the review.
+**Enforced: Blocked.** `production` needs the green check and a review from the `admin` team. A repo an org owner has marked `Solo-Release` skips the review. A member of the `admin` team may merge their own promote PR without a second review, because GitHub does not let an author approve their own.
 
 **Rule 3. No direct pushes, force-pushes or deletion on `main` and `production`.**
 

@@ -284,7 +284,7 @@ on:
 <p>Open a pull request into <code>production</code> from <code>main</code>, or from a <code>promote/&lt;slug&gt;</code> branch cut from <code>main</code>, titled <code>promote: &lt;what&gt;</code>.</p>
 <pre><code class="language-bash">gh pr create --base production --head main --title &quot;promote: round invoice totals&quot;
 </code></pre>
-<p><span class="badge text-bg-danger">Blocked</span> <code>production</code> needs the green check and a review from the <code>admin</code> team. A repository an organization owner has marked <code>Solo-Release</code> skips the review.</p>
+<p><span class="badge text-bg-danger">Blocked</span> <code>production</code> needs the green check and a review from the <code>admin</code> team. A repository an organization owner has marked <code>Solo-Release</code> skips the review. A member of the <code>admin</code> team may merge their own promote pull request without a second review, because GitHub does not let an author approve their own.</p>
 <h3 class="h5" id="branches-rule-3">Rule 3. No direct pushes, force-pushes or deletion on <code>main</code> and <code>production</code></h3>
 <p><span class="badge text-bg-danger">Blocked</span> The push is rejected with the rule&#39;s name.</p>
 <h3 class="h5" id="branches-rule-4">Rule 4. Work happens on a branch named <code>&lt;type&gt;/&lt;slug&gt;</code>, in the organization repository</h3>
