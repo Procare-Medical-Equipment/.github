@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>GitHub and Naming Policy</title>
+    <!-- The .github repository's page: documentation.html at the repository's root, which the portal's Documentation section
+         reads from GitHub. The portal adds its own stylesheets and theme, so this page uses plain HTML and Bootstrap
+         classes only. It repeats profile/README.md: change both in the same commit. -->
+</head>
+<body>
+
+<h1 id="top">GitHub and Naming Policy</h1>
+<p class="lead">How ProCare names, builds, releases, owns and retires what it runs in GitHub, Uptiq, n8n, Azure and Microsoft Teams, for everyone who works on it.</p>
+
+<h2 id="resources">Resources</h2>
+<table class="table table-sm">
+<thead><tr><th>Resource</th><th>What it is</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Repository</td><td>The policy, the issue forms and this page</td><td><a href="https://github.com/Procare-Medical-Equipment/.github"><code>.github</code></a> on GitHub; this page is its <code>documentation.html</code>.</td></tr>
+<tr><td>The policy itself</td><td>The text this page is made from, shown on the organization&#39;s front page</td><td><a href="https://github.com/Procare-Medical-Equipment/.github/blob/main/profile/README.md"><code>profile/README.md</code></a></td></tr>
+<tr><td>The automated check</td><td>What enforces the rules marked Checked, and how to change them</td><td><a href="https://github.com/Procare-Medical-Equipment/dev-keys#readme"><code>dev-keys</code></a>, members only</td></tr>
+<tr><td>Web application standard</td><td>How a web application is laid out and deployed</td><td><a href="https://github.com/Procare-Medical-Equipment/.github-private"><code>.github-private</code></a>, members only</td></tr>
+<tr><td>Shared lint rules</td><td>The rules every application, API and connector extends</td><td><a href="https://github.com/Procare-Medical-Equipment/eslint-config"><code>eslint-config</code></a></td></tr>
+<tr><td>Project board</td><td>Every issue from every repository, for admins</td><td><code>ProCare Work</code>, under the organization&#39;s Projects</td></tr>
+</tbody>
+</table>
+
+<nav aria-label="Contents">
+<h2 class="h5">Contents</h2>
+<ol>
+<li><a href="#what-it-is">What it is</a></li>
+<li><a href="#use-it">Use it</a></li>
+<li><a href="#naming-dictionary">Naming dictionary</a></li>
+<li><a href="#repositories">Repositories</a></li>
+<li><a href="#branches">Branches</a></li>
+<li><a href="#pull-requests">Pull requests</a></li>
+<li><a href="#issues-and-boards">Issues and boards</a></li>
+<li><a href="#linting">Linting</a></li>
+<li><a href="#workflow-names">Workflow names</a></li>
+<li><a href="#outside-github">Outside GitHub</a></li>
+<li><a href="#retiring">Retiring</a></li>
+<li><a href="#actions-minutes">Actions minutes</a></li>
+<li><a href="#tokens-and-keys">Tokens and keys</a></li>
+<li><a href="#never-in-a-repository">Never in a repository</a></li>
+</ol>
+</nav>
+
+<h2 id="what-it-is">What it is</h2>
+<ul>
+<li><strong>What it covers:</strong> names, branches, pull requests, issues, releases, keys, ownership and retirement, in GitHub, Uptiq, n8n, Azure and Microsoft Teams.</li>
+<li><strong>Who it is for:</strong> anyone who builds, changes or looks after one of those.</li>
+<li><strong>Who maintains it:</strong> the organization&#39;s <code>admin</code> team.</li>
+<li><strong>Which text counts:</strong> <code>profile/README.md</code>. This page repeats it in the portal&#39;s layout, so a change to one is made to both in the same commit.</li>
+</ul>
+<p>Labels say how the rules are enforced:</p>
+<table class="table table-sm">
+<thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="badge text-bg-danger">Blocked</span></td><td>GitHub, or Azure, refuses the action. You get an error naming the rule.</td></tr>
+<tr><td><span class="badge text-bg-warning">Checked</span></td><td>The pull request check <code>pr-checks / checks</code> fails, and the pull request cannot merge until it is fixed.</td></tr>
+<tr><td><span class="badge text-bg-secondary">Convention</span></td><td>Nothing stops you. Follow it anyway; a reviewer will send it back.</td></tr>
+</tbody>
+</table>
+
+<h2 id="use-it">Use it</h2>
+<ol>
+<li>Find what you want to do in the table below, and open its rules.</li>
+<li>Copy the format, and check yours against the right and wrong examples.</li>
+<li>Look at the label under the rule, or at the end of its section, to see whether GitHub will stop you or it is up to you.</li>
+</ol>
+<table class="table table-sm">
+<thead><tr><th>To</th><th>Do this</th><th>Rules</th></tr></thead>
+<tbody>
+<tr><td>Name something</td><td>Find it in the table of names. Every format has an example.</td><td><a href="#naming-dictionary">Naming dictionary</a></td></tr>
+<tr><td>Start a repository</td><td>Name it, push <code>main</code>, then merge the setup pull request that appears.</td><td><a href="#repositories">Repositories</a></td></tr>
+<tr><td>Change something</td><td>Open an issue, work on a branch, then open one pull request for it. It merges to staging when the check is green.</td><td><a href="#pull-requests">Pull requests</a></td></tr>
+<tr><td>Release it to staff or customers</td><td>Open a promote pull request into <code>production</code>. An admin reviews it.</td><td><a href="#branches-rule-2">Branches, rule 2</a></td></tr>
+<tr><td>Set up a workflow, Azure resource or Team</td><td>Give it an owner, a shared home and a standard name.</td><td><a href="#outside-github">Outside GitHub</a></td></tr>
+<tr><td>Create a key or token</td><td>Make one for each repository, environment and client. Never commit it.</td><td><a href="#tokens-and-keys">Tokens and keys</a></td></tr>
+<tr><td>Remove something old</td><td>Check who uses it, save a copy, turn it off for 30 days, then remove it. Repositories are archived instead.</td><td><a href="#retiring">Retiring</a></td></tr>
+</tbody>
+</table>
+
+<h2 id="naming-dictionary">Naming dictionary</h2>
+<p>Every name in the organization follows one of these. Details and examples are in the sections below.</p>
+<p>This page is public, so the names in its examples are made up. Never add a real app, client, person or key name to it.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Thing</th>
+<th>Format</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Repository</td>
+<td><code>&lt;pc|uq|t&gt;-&lt;type&gt;-&lt;department&gt;-&lt;name&gt;</code></td>
+<td><code>pc-automation-ops-parcel-tracker</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>&lt;type&gt;/&lt;slug&gt;</code></td>
+<td><code>feat/add-farewell</code></td>
+</tr>
+<tr>
+<td>Branch for an issue</td>
+<td><code>&lt;type&gt;/&lt;issue#&gt;-&lt;slug&gt;</code></td>
+<td><code>fix/12-round-totals</code></td>
+</tr>
+<tr>
+<td>Issue title</td>
+<td>plain imperative sentence, no prefix</td>
+<td><code>Round invoice totals to cents</code></td>
+</tr>
+<tr>
+<td>Board</td>
+<td>the repository&#39;s name; the overview is <code>ProCare Work</code></td>
+<td><code>pc-automation-finance-receipt-sorter</code></td>
+</tr>
+<tr>
+<td>Pull request title, squash commit</td>
+<td><code>&lt;type&gt;(&lt;scope&gt;)?: &lt;subject&gt;</code></td>
+<td><code>fix(billing): round totals</code></td>
+</tr>
+<tr>
+<td>Promote pull request</td>
+<td><code>promote: &lt;what&gt;</code></td>
+<td><code>promote: add farewell</code></td>
+</tr>
+<tr>
+<td>Release tag</td>
+<td><code>v&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code></td>
+<td><code>v1.4.0</code></td>
+</tr>
+<tr>
+<td>Workflow (GitHub Actions, Uptiq, n8n)</td>
+<td><code>&lt;action&gt;-&lt;trigger&gt;-&lt;service&gt; [Verb Object]</code></td>
+<td><code>deploy-auto-azure [Deploy Function]</code></td>
+</tr>
+<tr>
+<td>Folder (Uptiq, n8n)</td>
+<td>the area of work, in plain words</td>
+<td><code>Order Tracking</code></td>
+</tr>
+<tr>
+<td>Azure resource group</td>
+<td><code>rg-&lt;name&gt;</code></td>
+<td><code>rg-supply-tracker</code></td>
+</tr>
+<tr>
+<td>Azure resource</td>
+<td><code>&lt;kind&gt;-&lt;name&gt;[-staging]</code></td>
+<td><code>func-supply-tracker-staging</code></td>
+</tr>
+<tr>
+<td>Azure dashboard</td>
+<td>the app&#39;s plain name</td>
+<td><code>Supply Tracker</code></td>
+</tr>
+<tr>
+<td>Team (Microsoft Teams)</td>
+<td><code>ProCare &lt;Purpose&gt;</code></td>
+<td><code>ProCare Facilities</code></td>
+</tr>
+<tr>
+<td>Project channel</td>
+<td><code>Project - &lt;Name&gt;</code></td>
+<td><code>Project - Supply Tracker</code></td>
+</tr>
+<tr>
+<td>Token or key at the provider</td>
+<td><code>&lt;repository&gt;--&lt;environment&gt;--&lt;client&gt;-&lt;access&gt;[-&lt;area&gt;]</code></td>
+<td><code>pc-automation-ops-parcel-tracker--production--n8n-rw-orders</code></td>
+</tr>
+<tr>
+<td>Environment variable in the repository</td>
+<td><code>&lt;SERVICE&gt;_&lt;KIND&gt;</code></td>
+<td><code>AIRTABLE_API_KEY</code></td>
+</tr>
+<tr>
+<td>Lint-debt block</td>
+<td>dated comment block in the lint configuration</td>
+<td><code>LINT DEBT — DEADLINE 2026-11-30</code></td>
+</tr>
+</tbody></table>
+<p>Everything is lowercase except environment variable names, the plain name in brackets, and names written in plain words: folders, dashboards, Teams and channels.</p>
+<p>No name holds a version number, a project code, a date or a person&#39;s name. Nothing live has <code>copy</code>, <code>temp</code> or a leftover <code>test</code> in its name; the <code>test</code> action and tools that run tests are fine. Release tags, issue numbers, lint deadlines and <code>local-&lt;user&gt;</code> tokens are the exceptions, as shown above.</p>
+
+<h2 id="repositories">Repositories</h2>
+<p><strong>Rule.</strong> A repository is named <code>&lt;pc|uq|t&gt;-&lt;type&gt;-&lt;department&gt;-&lt;name&gt;</code>.</p>
+<ul>
+<li><code>pc</code> = ProCare owns it. <code>uq</code> = contract work for a client. <code>t</code> = a template: a starting point for a codebase, tied to neither.</li>
+<li><code>type</code> is one of <code>app</code> <code>api</code> <code>connector</code> <code>automation</code> <code>tool</code> <code>template</code> <code>docs</code>.</li>
+<li><code>department</code> is one word: <code>ops</code>, <code>finance</code>, <code>sales</code>, <code>it</code>, <code>marketing</code>, <code>support</code> (customer service), <code>compliance</code>, or <code>portal</code> for a portal and its parts. A new one is added to this list first.</li>
+<li>A template is always <code>t-template-&lt;department&gt;-&lt;name&gt;</code>.</li>
+<li><code>name</code> is lowercase words joined by hyphens.</li>
+</ul>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pc-app-ops-supply-tracker</code></td>
+<td><code>SupplyTracker</code></td>
+<td>no owner, type or department; uppercase</td>
+</tr>
+<tr>
+<td><code>uq-api-sales-example-client-orders</code></td>
+<td><code>client-api</code></td>
+<td>owner and department missing</td>
+</tr>
+<tr>
+<td><code>pc-docs-marketing-event-photos</code></td>
+<td><code>Event-Photos</code></td>
+<td>not the format; uppercase</td>
+</tr>
+<tr>
+<td><code>pc-tool-it-label-printer</code></td>
+<td><code>pc-tool-IT-label-printer</code></td>
+<td>uppercase department</td>
+</tr>
+<tr>
+<td><code>t-template-it-mobile-app</code></td>
+<td><code>template-mobile-app</code></td>
+<td>no owner prefix or department</td>
+</tr>
+<tr>
+<td><code>t-template-sales-order-form</code></td>
+<td><code>pc-template-sales-order-form</code></td>
+<td>a template starts with <code>t</code></td>
+</tr>
+</tbody></table>
+<p><span class="badge text-bg-warning">Checked</span> A wrongly named repository still gets created, but every pull request in it fails until it is renamed (Settings → General → Repository name). A repository that never opens a pull request is never checked. The check accepts any word as <code>department</code> and <code>pc-</code> on a template; those two parts are <strong>Convention</strong>.</p>
+<p>Before renaming a repository that deploys, check its Azure sign-in: it can be tied to the repository&#39;s name and stop working.</p>
+<p><strong>Creating one.</strong> Name it, push <code>main</code>, and that is all:</p>
+<pre><code class="language-bash">gh repo create Procare-Medical-Equipment/pc-app-ops-supply-tracker --private --source . --push
+</code></pre>
+<p>Within 30 minutes on a weekday between 9am and 5pm Mountain time (otherwise the next working morning) an onboarding pull request titled <code>chore: adopt org PR flow</code> appears. It adds the check, CODEOWNERS and the pull request template. Merge it. From that moment <code>main</code> only changes through pull requests. The repository also gets a board and has Issues switched on.</p>
+<p><strong>About the repository</strong> lives on the repository, not in a file: the description in the About field; platforms and data sensitivity in Settings → Custom properties.</p>
+<p><span class="badge text-bg-secondary">Convention</span></p>
+<p>New web apps and connectors start from the template repositories (&quot;Use this template&quot;).</p>
+
+<h2 id="branches">Branches</h2>
+<p>There are two long-lived branches, and they mean two different things.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Branch</th>
+<th>What it is</th>
+<th>What deploys from it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>main</code></td>
+<td><strong>Staging.</strong> The newest merged work, being tested</td>
+<td>The staging environment, if the project has one</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td><strong>The released version.</strong> What staff and customers actually use</td>
+<td>The live system, and nothing else deploys there</td>
+</tr>
+</tbody></table>
+<h3 class="h5" id="branches-rule-1">Rule 1. Live systems deploy from <code>production</code> only</h3>
+<p>A workflow that pushes to a live app, function, phone agent or database runs on <code>production</code>. A merge to <code>main</code> never changes what users see.</p>
+<pre><code class="language-yaml"># Right: the live deploy waits for a release
+on:
+  push:
+    branches: [production]
+
+# Wrong: every merge to main goes straight to users
+on:
+  push:
+    branches: [main]      # deploying the live app from here breaks the rule
+</code></pre>
+<p><span class="badge text-bg-secondary">Convention</span> Nothing checks which branch a deploy runs from. A repository that has nothing live yet has only <code>main</code>; create <code>production</code> the day it first ships:</p>
+<pre><code class="language-bash">git push origin main:production
+</code></pre>
+<h3 class="h5" id="branches-rule-2">Rule 2. <code>production</code> only moves by a promote pull request</h3>
+<p>Open a pull request into <code>production</code> from <code>main</code>, or from a <code>promote/&lt;slug&gt;</code> branch cut from <code>main</code>, titled <code>promote: &lt;what&gt;</code>.</p>
+<pre><code class="language-bash">gh pr create --base production --head main --title &quot;promote: round invoice totals&quot;
+</code></pre>
+<p><span class="badge text-bg-danger">Blocked</span> <code>production</code> needs the green check and a review from the <code>admin</code> team. A repository an organization owner has marked <code>Solo-Release</code> skips the review.</p>
+<h3 class="h5" id="branches-rule-3">Rule 3. No direct pushes, force-pushes or deletion on <code>main</code> and <code>production</code></h3>
+<p><span class="badge text-bg-danger">Blocked</span> The push is rejected with the rule&#39;s name.</p>
+<h3 class="h5" id="branches-rule-4">Rule 4. Work happens on a branch named <code>&lt;type&gt;/&lt;slug&gt;</code>, in the organization repository</h3>
+<p><code>type</code> is one of <code>feat</code> <code>fix</code> <code>chore</code> <code>docs</code> <code>refactor</code> <code>test</code> <code>ci</code> <code>perf</code> <code>build</code> <code>revert</code> <code>promote</code> <code>hotfix</code> <code>release</code>. When the work is for an issue, put its number first in the slug.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>feat/add-farewell</code></td>
+<td><code>add-farewell</code></td>
+<td>no type</td>
+</tr>
+<tr>
+<td><code>fix/12-round-totals</code></td>
+<td><code>sam-test</code></td>
+<td>no type, says nothing</td>
+</tr>
+<tr>
+<td><code>chore/drop-old-scripts</code></td>
+<td><code>Feature/AddFarewell</code></td>
+<td>type is not one of the list</td>
+</tr>
+<tr>
+<td><code>promote/summer-release</code></td>
+<td><code>patch-1</code></td>
+<td>no type, no meaning</td>
+</tr>
+</tbody></table>
+<p><span class="badge text-bg-warning">Checked</span> At pull request time only. GitHub cannot stop a badly named branch from being pushed on our plan. The pull request from it fails the check. Fix it by renaming and reopening:</p>
+<pre><code class="language-bash">git branch -m feat/add-farewell &amp;&amp; git push -u origin feat/add-farewell
+</code></pre>
+<p>Branches named <code>claude/...</code> and <code>dependabot/...</code> are made by tools and are accepted.</p>
+<h3 class="h5" id="branches-rule-5">Rule 5. No forks</h3>
+<p>Clone the organization repository and branch in it.</p>
+<p><span class="badge text-bg-danger">Blocked</span> Forking private repositories is switched off. A pull request from an old fork can never merge, because the check does not run on fork pull requests.</p>
+
+<h2 id="pull-requests">Pull requests</h2>
+<h3 class="h5" id="pull-requests-rule-1">Rule 1. The title is <code>&lt;type&gt;(&lt;scope&gt;)?: &lt;subject&gt;</code></h3>
+<p>Same types as branches. The title becomes the one commit on <code>main</code>.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>feat: add farewell</code></td>
+<td><code>Add farewell</code></td>
+<td>no type</td>
+</tr>
+<tr>
+<td><code>fix(billing): round totals</code></td>
+<td><code>Fix: round totals</code></td>
+<td>type is capitalised</td>
+</tr>
+<tr>
+<td><code>promote: summer release</code></td>
+<td><code>feat - add farewell</code></td>
+<td>needs a colon and a space</td>
+</tr>
+<tr>
+<td><code>chore: drop old scripts</code></td>
+<td><code>chore/drop old scripts</code></td>
+<td>that is a branch name, not a title</td>
+</tr>
+</tbody></table>
+<p><span class="badge text-bg-warning">Checked</span> Edit the title and the check runs again by itself.</p>
+<h3 class="h5" id="pull-requests-rule-2">Rule 2. The check must pass</h3>
+<p>It runs these, in order, and reports every failure at once:</p>
+<ol>
+<li>Naming: repository, branch, pull request title.</li>
+<li>No secret-shaped files tracked: <code>.env</code>, <code>.env.*</code>, <code>.envrc</code>, <code>*.local</code>, or a private key (<code>*.pem</code>, <code>*.key</code>, <code>*.p12</code>, <code>*.pfx</code>, <code>*.ppk</code>, <code>id_rsa</code> and the like). Only <code>.env.example</code> is allowed. A public certificate goes in a <code>.crt</code> or <code>.cer</code> file.</li>
+<li>Workflows: no push trigger on a work branch, no schedule more often than hourly. See Actions minutes.</li>
+<li>Lint: <code>npm run lint</code> when there is a <code>package.json</code>; <code>ruff check</code> when there are Python files.</li>
+<li>No lint-debt block past its deadline.</li>
+<li>.NET: the solution builds and its test projects pass.</li>
+<li>Tests: <code>npm test</code> or <code>pytest</code>, when the repository has them.</li>
+</ol>
+<p><span class="badge text-bg-danger">Blocked</span> Until it is green.</p>
+<h3 class="h5" id="pull-requests-rule-3">Rule 3. Who has to approve</h3>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Target</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>main</code></td>
+<td>the green check. No review</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td>the green check and a review from the <code>admin</code> team</td>
+</tr>
+</tbody></table>
+<p>Every review thread must be resolved. Merge by squash; merge commits are switched off. </p>
+<p><span class="badge text-bg-danger">Blocked</span></p>
+<h3 class="h5" id="pull-requests-rule-4">Rule 4. One pull request per issue</h3>
+<p>Work until the issue is done, then open one pull request for it. Do not open a string of small pull requests against the same issue; each one costs a reviewer&#39;s time.</p>
+<p><span class="badge text-bg-secondary">Convention</span></p>
+<p><strong>A whole change, start to finish:</strong></p>
+<pre><code class="language-bash">git switch -c fix/12-round-totals
+# ...work, commit...
+git push -u origin HEAD
+gh pr create --title &quot;fix: round invoice totals&quot; --body &quot;Closes #12&quot; &amp;&amp; gh pr merge --auto --squash
+</code></pre>
+<p>It lands on <code>main</code>, which is staging, when the check is green, and issue 12 closes. Releasing it is the promote pull request in Branches, rule 2.</p>
+
+<h2 id="issues-and-boards">Issues and boards</h2>
+<h3 class="h5" id="issues-and-boards-rule-1">Rule 1. Every change starts as an issue in the repository it changes, opened with a form</h3>
+<p>The form sets the type. An issue with no type is not finished. There are no type labels.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Form</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Bug</code></td>
+<td>something works wrong</td>
+</tr>
+<tr>
+<td><code>Feature</code></td>
+<td>something new</td>
+</tr>
+<tr>
+<td><code>Task</code></td>
+<td>everything else: cleanup, upgrade, configuration, documentation</td>
+</tr>
+<tr>
+<td><code>Ask</code></td>
+<td>we are waiting on an answer, decision or action from someone outside the repository team</td>
+</tr>
+</tbody></table>
+<p>From the command line, name the type and take the issue in the same step. This goes for Claude Code sessions too.</p>
+<pre><code class="language-bash">gh issue create --type Bug --title &quot;Round invoice totals to cents&quot; --assignee @me
+</code></pre>
+<h3 class="h5" id="issues-and-boards-rule-2">Rule 2. The title is a plain imperative sentence</h3>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Round invoice totals to cents</code></td>
+<td><code>bug: totals</code></td>
+</tr>
+<tr>
+<td><code>Clear the lint-debt block before the Nov 30 deadline</code></td>
+<td><code>Lint</code></td>
+</tr>
+</tbody></table>
+<p>One assignee, the person doing it. Assign yourself before you start, not after. Unassigned means up for grabs.</p>
+<h3 class="h5" id="issues-and-boards-rule-3">Rule 3. Set <code>Priority</code> when the issue is agreed, before anyone starts it</h3>
+<p>Dates live on the issue too.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Priority</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Urgent</code></td>
+<td>production is broken or a dated commitment is at risk; other work stops</td>
+</tr>
+<tr>
+<td><code>High</code></td>
+<td>this cycle</td>
+</tr>
+<tr>
+<td><code>Medium</code></td>
+<td>next</td>
+</tr>
+<tr>
+<td><code>Low</code></td>
+<td>someday</td>
+</tr>
+</tbody></table>
+<p><code>Target date</code> only when there is a real deadline. <code>Blocked by</code> links an issue to the <code>Ask</code> it waits on.</p>
+<h3 class="h5" id="issues-and-boards-rule-4">Rule 4. Each repository has a board named exactly like the repository, and the issue&#39;s <code>Status</code> on it is kept true</h3>
+<p>Whoever makes the change moves it, when it happens:</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Status</th>
+<th>Set it when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Backlog</code></td>
+<td>it is recorded, not yet agreed. An issue with no Status counts as this</td>
+</tr>
+<tr>
+<td><code>Ready</code></td>
+<td>it is agreed and specified; anyone can start</td>
+</tr>
+<tr>
+<td><code>In progress</code></td>
+<td>you assign yourself and cut the branch</td>
+</tr>
+<tr>
+<td><code>Waiting</code></td>
+<td>it is blocked on an <code>Ask</code> or an outside party</td>
+</tr>
+<tr>
+<td><code>In review</code></td>
+<td>the pull request is open</td>
+</tr>
+<tr>
+<td><code>Done</code></td>
+<td>it is merged to <code>main</code>, which is staging</td>
+</tr>
+</tbody></table>
+<p>A team may add fields to its own board. The standard Status options stay. A repository rated <code>HIPAA</code> gets <code>PHI impact</code> and <code>Safeguard</code> automatically; set them on any issue whose change touches patient data. The board <strong>ProCare Work</strong> shows every issue from every repository, for admins.</p>
+<h3 class="h5" id="issues-and-boards-rule-5">Rule 5. Backlogs, to-do files and decision decks do not live in a repository</h3>
+<p>They are issues.</p>
+<p><span class="badge text-bg-secondary">Convention</span> For all five. The reviewer of a promote pull request checks the issues it releases: each has a type, an assignee and a priority. The forms, boards and fields are created for you; issues reach the boards within 30 minutes during working hours.</p>
+
+<h2 id="linting">Linting</h2>
+<h3 class="h5" id="linting-rule-1">Rule 1. Every JavaScript or TypeScript repository has a <code>lint</code> script that passes. Python repositories pass <code>ruff check</code></h3>
+<pre><code class="language-json">&quot;scripts&quot;: { &quot;lint&quot;: &quot;eslint . &amp;&amp; tsc --noEmit&quot; }
+</code></pre>
+<p><span class="badge text-bg-warning">Checked</span> A <code>package.json</code> with no <code>lint</code> script fails the check.</p>
+<h3 class="h5" id="linting-rule-2">Rule 2. The rules are shared</h3>
+<p><code>app</code>, <code>api</code> and <code>connector</code> repositories extend the public <code>eslint-config</code> repository:</p>
+<pre><code class="language-js">// eslint.config.js
+import procare from &#39;@procare/eslint-config&#39;
+export default [...procare]
+</code></pre>
+<p><span class="badge text-bg-secondary">Convention</span> For now.</p>
+<h3 class="h5" id="linting-rule-3">Rule 3. Lint debt is a loan with a date</h3>
+<p>A repository that inherits findings may turn rules down inside a block marked exactly like this:</p>
+<pre><code class="language-js">// LINT DEBT — TEMPORARY. DEADLINE 2026-11-30: this block is deleted on that date.
+rules: { &#39;@typescript-eslint/no-explicit-any&#39;: &#39;warn&#39; }
+</code></pre>
+<p><span class="badge text-bg-warning">Checked</span> For the date: the day after it, every pull request in that repository fails until the block is gone. Turning a rule off without a dated block is not allowed; that part is <strong>Convention</strong>.</p>
+
+<h2 id="workflow-names">Workflow names</h2>
+<p><strong>Rule. A workflow is named <code>&lt;action&gt;-&lt;trigger&gt;-&lt;service&gt; [Verb Object]</code>.</strong> This covers GitHub Actions workflows (the <code>name:</code> line of the file in <code>.github/workflows/</code>), Uptiq flows (the flow&#39;s name in Uptiq) and n8n workflows (the workflow&#39;s name in n8n).</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Part</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>action</code></td>
+<td><code>check</code> <code>test</code> <code>build</code> <code>deploy</code> <code>sync</code> <code>release</code> <code>notify</code> <code>remind</code> <code>create</code> <code>update</code></td>
+<td>the kind of work. <code>check</code> verifies and changes nothing; <code>sync</code> copies or sends data from one system to another; <code>notify</code> tells a person something happened; <code>remind</code> tells a person something is due; <code>create</code> adds a new record; <code>update</code> changes an existing one</td>
+</tr>
+<tr>
+<td><code>trigger</code></td>
+<td><code>auto</code> <code>manual</code> <code>called</code></td>
+<td><code>auto</code> starts by itself: a push, a pull request, a schedule, a form or tag in Uptiq, a webhook in n8n. <code>manual</code> runs only when a person starts it. <code>called</code> is run by something else: a reusable workflow run by another workflow, an Uptiq flow or n8n workflow run by an agent or another workflow. A workflow with both an automatic trigger and a Run button is <code>auto</code></td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td><code>github</code> <code>azure</code> <code>uptiq</code> …</td>
+<td>the system it acts on or sends data to, one lowercase word. <code>github</code> when a GitHub workflow touches nothing outside GitHub</td>
+</tr>
+<tr>
+<td><code>[Verb Object]</code></td>
+<td>title case</td>
+<td>what it does, in plain words</td>
+</tr>
+</tbody></table>
+<p>No repository name, project code or version number in the name. When two actions fit, take the more specific one: <code>remind</code> before <code>notify</code>, and <code>create</code> or <code>update</code> before <code>sync</code>. <code>sync</code> is for keeping two systems matching.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>deploy-auto-azure [Deploy Function]</code></td>
+<td><code>TRK-01-00-95G [Deploy Function]</code></td>
+<td>a project code and a version</td>
+</tr>
+<tr>
+<td><code>check-auto-github [Check Pull Request]</code></td>
+<td><code>PR Checks</code></td>
+<td>no action, trigger or service</td>
+</tr>
+<tr>
+<td><code>sync-called-azure [Post Order Details To Warehouse]</code></td>
+<td><code>Order flow v2</code></td>
+<td>no action, trigger or service; a version</td>
+</tr>
+<tr>
+<td><code>remind-auto-uptiq [Remind Customer Of Appointment]</code></td>
+<td><code>Appointment Reminder (copy)</code></td>
+<td>no action, trigger or service; <code>copy</code> in a live name</td>
+</tr>
+<tr>
+<td><code>test-manual-github [Run Org Tests]</code></td>
+<td><code>Test-Manual-GitHub [tests]</code></td>
+<td>the code is lowercase; the name is a verb and an object in title case</td>
+</tr>
+</tbody></table>
+<p><span class="badge text-bg-secondary">Convention</span></p>
+
+<h2 id="outside-github">Outside GitHub</h2>
+<p>These rules cover what we run in Uptiq, n8n, Azure and Microsoft Teams. <code>&lt;name&gt;</code> is the last part of the repository&#39;s name: <code>pc-app-ops-supply-tracker</code> gives <code>supply-tracker</code>. A portal repository keeps the word: <code>pc-app-portal-order-desk</code> gives <code>portal-order-desk</code>.</p>
+<h3 class="h5" id="outside-github-rule-1">Rule 1. Everything has an owner who works here, and lives in a shared place</h3>
+<p>It can have more than one. When owners disagree, an organization owner or company leadership decides. Nothing others depend on sits in a personal n8n project, a personal Azure resource group or a personal OneDrive. When an owner leaves, their items get a new owner, or stay with the owners who remain, before the account is switched off.</p>
+<h3 class="h5" id="outside-github-rule-2">Rule 2. Uptiq and n8n workflows sit in a folder named for the area of work</h3>
+<p>n8n has one shared project. Tests go in a separate project and are deleted when finished.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Order Tracking</code></td>
+<td><code>New Folder 2</code></td>
+<td>says nothing</td>
+</tr>
+<tr>
+<td><code>Returns</code></td>
+<td><code>Sam</code></td>
+<td>a person, not an area of work</td>
+</tr>
+</tbody></table>
+<h3 class="h5" id="outside-github-rule-3">Rule 3. Each app has one Azure resource group, <code>rg-&lt;name&gt;</code>, for both staging and live</h3>
+<p>Resources in it are <code>&lt;kind&gt;-&lt;name&gt;</code>, with <code>-staging</code> on the staging copy. <code>kind</code> is <a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations">Microsoft&#39;s abbreviation</a>.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>rg-supply-tracker</code></td>
+<td><code>Tracker_Resources</code></td>
+<td>no <code>rg-</code>; uppercase; underscore</td>
+</tr>
+<tr>
+<td><code>func-supply-tracker-staging</code></td>
+<td><code>func-supply-tracker-test2</code></td>
+<td>the staging copy ends in <code>-staging</code>; a number</td>
+</tr>
+<tr>
+<td><code>stsupplytracker</code></td>
+<td><code>st-supply-tracker</code></td>
+<td>Azure does not allow hyphens in a storage account name</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Every resource group is tagged <code>project</code> (the repository&#39;s name, or plain words when it has no repository), <code>owner</code> (the sign-in names of the people who answer for it, separated by commas) and <code>environment</code> (<code>production</code>, <code>staging</code> or <code>both</code>).</li>
+<li>An identity that GitHub or another system signs in with is named as a token. See Tokens and keys.</li>
+<li>Each live app has one dashboard, with the app&#39;s plain name.</li>
+<li>Some Azure names are capped: a key vault or storage account name stops at 24 characters. When the name runs over, shorten <code>&lt;name&gt;</code>.</li>
+</ul>
+<h3 class="h5" id="outside-github-rule-4">Rule 4. A Team exists for a lasting purpose, not a project</h3>
+<p>It is named <code>ProCare &lt;Purpose&gt;</code>, and has a second owner as a backup. A project gets a channel in an existing Team, named <code>Project - &lt;Name&gt;</code>.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ProCare Facilities</code></td>
+<td><code>Building Stuff</code></td>
+<td>no <code>ProCare</code>; the purpose is unclear</td>
+</tr>
+<tr>
+<td><code>Project - Supply Tracker</code>, a channel</td>
+<td><code>Supply Tracker Build</code>, a Team</td>
+<td>a project is a channel</td>
+</tr>
+</tbody></table>
+<h3 class="h5" id="outside-github-rule-5">Rule 5. Existing names change when the item is next worked on</h3>
+<p>Check first that nothing finds it by name. Azure resource groups and most Azure resources cannot be renamed, so rule 3 applies to new ones.</p>
+<p><span class="badge text-bg-secondary">Convention</span> For all five, with one exception: the three tags in rule 3 are <span class="badge text-bg-danger">Blocked</span>. Azure refuses a resource group without them.</p>
+
+<h2 id="retiring">Retiring</h2>
+<p>This covers repositories, workflows, Azure resources and Teams.</p>
+<h3 class="h5" id="retiring-rule-1">Rule 1. The owners decide</h3>
+<p>When they disagree, an organization owner or company leadership decides. A repository has no named owner, so an organization owner decides; the same goes for anything else without one. Nothing used in the last 60 days is retired without asking the people who use it.</p>
+<h3 class="h5" id="retiring-rule-2">Rule 2. Retire in this order</h3>
+<ol>
+<li>Check what still uses it: other workflows, sign-ins, scheduled jobs, people.</li>
+<li>Save a copy. Move files and records that are still needed. Patient and business records are kept for as long as the law and our contracts require.</li>
+<li>Turn it off and wait 30 days.</li>
+<li>Remove it, and revoke the tokens and app registrations only it used.</li>
+</ol>
+<p>A draft or empty item that has never run skips step 3.</p>
+<h3 class="h5" id="retiring-rule-3">Rule 3. A repository is archived, never deleted</h3>
+<p>Close its open issues and its board, then archive it (Settings → General → Archive this repository). Do those first: an archived repository is read-only.</p>
+<h3 class="h5" id="retiring-rule-4">Rule 4. Deleting a Team deletes its files, lists and channels</h3>
+<p>Move what is needed first and have the Team&#39;s owner confirm it arrived.</p>
+<p><span class="badge text-bg-secondary">Convention</span></p>
+
+<h2 id="actions-minutes">Actions minutes</h2>
+<p>The organization has 3,000 GitHub Actions minutes a month, shared by every repository. Each job is billed by the minute, rounded up. When the pool is empty no workflow starts in any repository: no check runs, so no pull request can merge, until the next month or until an organization owner raises the budget. That has happened.</p>
+<h3 class="h5" id="actions-minutes-rule-1">Rule 1. A workflow runs on push only for <code>main</code>, <code>production</code> or <code>staging</code></h3>
+<p>Work branches are checked by the pull request check; a second run on every push is the fastest way to empty the pool.</p>
+<pre><code class="language-yaml"># Right
+on:
+  push:
+    branches: [main]
+
+# Wrong: every commit on every branch, from every person and every agent
+on:
+  push:
+    branches: [&quot;**&quot;]
+
+# Wrong: no branches named means all of them
+on: push
+</code></pre>
+<p>A push trigger that names only <code>tags</code> is fine.</p>
+<p><span class="badge text-bg-warning">Checked</span></p>
+<h3 class="h5" id="actions-minutes-rule-2">Rule 2. A schedule runs at most once an hour</h3>
+<p>Give the cron one plain minute.</p>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>15 * * * *</code></td>
+<td><code>*/10 * * * *</code></td>
+<td>six runs an hour</td>
+</tr>
+<tr>
+<td><code>0 7 * * 1</code></td>
+<td><code>0,30 9-17 * * *</code></td>
+<td>two runs an hour</td>
+</tr>
+</tbody></table>
+<p>Work that has to run more often is not a workflow: make it a timer in an Azure Function (start from the Azure Function template repository).</p>
+<p><span class="badge text-bg-warning">Checked</span> The one exception is the organization&#39;s own onboarding job.</p>
+<h3 class="h5" id="actions-minutes-rule-3">Rule 3. Do not repeat the check</h3>
+<p>Lint and tests already run on every pull request. A repository workflow does not run them again.</p>
+<h3 class="h5" id="actions-minutes-rule-4">Rule 4. Every job sets <code>timeout-minutes</code></h3>
+<p>Without it a hung job is billed for six hours.</p>
+<pre><code class="language-yaml">jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+</code></pre>
+<h3 class="h5" id="actions-minutes-rule-5">Rule 5. Push to an open pull request in batches</h3>
+<p>Every push to an open pull request runs the check again. A push to a branch with no pull request open costs nothing. Commit as often as you like; open the pull request when the work is ready, and after that push finished pieces, not single lines. This goes for Claude Code sessions too.</p>
+<p><span class="badge text-bg-secondary">Convention</span> For rules 3 to 5.</p>
+
+<h2 id="tokens-and-keys">Tokens and keys</h2>
+<h3 class="h5" id="tokens-and-keys-rule-1">Rule 1. A token is named at the provider <code>&lt;repository&gt;--&lt;environment&gt;--&lt;client&gt;-&lt;access&gt;[-&lt;area&gt;]</code></h3>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Part</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>environment</code></td>
+<td><code>production</code> <code>staging</code> <code>ci</code> <code>local-&lt;user&gt;</code></td>
+<td>where the value lives: the <code>production</code> deployment, the <code>main</code> deployment, GitHub Actions secrets, or one person&#39;s machine</td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td><code>github</code> <code>n8n</code> <code>azure</code> <code>claude</code> <code>local</code></td>
+<td>the system that holds and sends the token, not the provider you create it in</td>
+</tr>
+<tr>
+<td><code>access</code></td>
+<td><code>ro</code> <code>rw</code> <code>deploy</code> <code>admin</code></td>
+<td>read, read and write, push builds or infrastructure, manage the account</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>optional</td>
+<td>the slice of the provider it can reach: an Airtable base, a SharePoint site, a Business Central company</td>
+</tr>
+</tbody></table>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Right</th>
+<th>Wrong</th>
+<th>Why it is wrong</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pc-automation-ops-parcel-tracker--production--n8n-rw-orders</code></td>
+<td><code>tracker token</code></td>
+<td>cannot be traced to a repository, environment or purpose</td>
+</tr>
+<tr>
+<td><code>pc-app-ops-supply-tracker--ci--github-deploy</code></td>
+<td><code>pc-app-ops-supply-tracker-prod</code></td>
+<td>no client or access; single hyphens</td>
+</tr>
+</tbody></table>
+<h3 class="h5" id="tokens-and-keys-rule-2">Rule 2. One token per repository, per environment, per client</h3>
+<p>Never reuse one across repositories or environments. Rotate it when its creator leaves. <code>admin</code> access needs an organization owner.</p>
+<h3 class="h5" id="tokens-and-keys-rule-3">Rule 3. In the repository it is an environment variable named <code>&lt;SERVICE&gt;_&lt;KIND&gt;</code></h3>
+<p>, listed by name only in <code>.env.example</code>: <code>AIRTABLE_API_KEY</code>, <code>BC_CLIENT_SECRET</code>.</p>
+<p><span class="badge text-bg-secondary">Convention</span> For the names. <strong>Checked</strong> for the files: a tracked <code>.env</code> or private key fails the check.</p>
+
+<h2 id="never-in-a-repository">Never in a repository</h2>
+<table class="table table-sm">
+<thead>
+<tr>
+<th>Never</th>
+<th>Where it goes instead</th>
+<th>Enforced</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Secrets or keys</td>
+<td>the host&#39;s configuration or Actions secrets; <code>.env.example</code> holds names only</td>
+<td>Checked for secret-shaped files</td>
+</tr>
+<tr>
+<td>Protected health information (PHI): patient names, phone numbers, dates of birth, account or record numbers, call recordings</td>
+<td>its own system of record</td>
+<td>Convention</td>
+</tr>
+<tr>
+<td>Pay or people data</td>
+<td>Human Resources&#39; system</td>
+<td>Convention</td>
+</tr>
+<tr>
+<td>Binary documents: <code>.docx</code> <code>.xlsx</code> <code>.pptx</code> <code>.pdf</code></td>
+<td>Notion or SharePoint, linked from <code>docs/</code></td>
+<td>Convention</td>
+</tr>
+</tbody></table>
+<p>The PHI rule also covers issues, pull requests, board fields, screenshots and pasted logs. Describe the case and point to the record in its own system.</p>
+<p>Full detail for members: the <code>dev-keys</code> README.</p>
+
+<p><a href="#top">Back to the top</a></p>
+
+</body>
+</html>
